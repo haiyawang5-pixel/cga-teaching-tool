@@ -1,0 +1,141 @@
+:root {
+  --bg: #f3f8ff;
+  --card: #ffffff;
+  --primary: #0b5ed7;
+  --primary-light: #e8f1ff;
+  --text: #1f2d3d;
+  --muted: #5a6b7d;
+  --border: #cddff7;
+  --low: #1f8a4c;
+  --medium: #d18900;
+  --high: #c0392b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Sans SC", "Microsoft YaHei", Arial, sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg, #eef5ff 0%, #f8fbff 100%);
+}
+
+.container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem 2rem;
+}
+
+.hero,
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.2rem 1.3rem;
+  box-shadow: 0 8px 20px rgba(11, 94, 215, 0.06);
+}
+
+.hero h1 {
+  margin: 0;
+  color: var(--primary);
+  font-size: 1.7rem;
+}
+
+.hero p {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+}
+
+.card {
+  margin-top: 1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.85rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: #174a9c;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input,
+select {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 0.55rem 0.65rem;
+  background: #fff;
+}
+
+input:focus,
+select:focus,
+button:focus {
+  outline: 2px solid #84aff6;
+  outline-offset: 1px;
+}
+
+.actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.65rem;
+}
+
+button {
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button[type="submit"] {
+  background: var(--primary);
+  color: #fff;
+}
+
+button.secondary {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.result .badge {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.badge.low {
+  background: var(--low);
+}
+.badge.medium {
+  background: var(--medium);
+}
+.badge.high {
+  background: var(--high);
+}
+
+.result ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.placeholder,
+.footnote p {
+  color: var(--muted);
+}

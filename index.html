@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>老年综合评估（CGA）初筛教学工具</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <h1>老年综合评估（CGA）初筛工具</h1>
+        <p>
+          教学原型（仅用于全科医学教学与训练，不作为真实临床诊断或治疗依据）
+        </p>
+      </header>
+
+      <section class="card">
+        <h2>患者信息输入</h2>
+        <form id="cgaForm" novalidate>
+          <div class="grid">
+            <label>
+              年龄（岁）
+              <input type="number" id="age" min="60" max="120" required />
+            </label>
+
+            <label>
+              共病数量（种）
+              <input type="number" id="comorbidity" min="0" max="20" required />
+            </label>
+
+            <label>
+              当前长期用药数量（种）
+              <input type="number" id="medication" min="0" max="30" required />
+            </label>
+
+            <label>
+              近一年跌倒史
+              <select id="falls" required>
+                <option value="">请选择</option>
+                <option value="0">无</option>
+                <option value="1">有</option>
+              </select>
+            </label>
+
+            <label>
+              近期体重下降（例如3-6月内≥5%）
+              <select id="weightLoss" required>
+                <option value="">请选择</option>
+                <option value="0">无</option>
+                <option value="1">有</option>
+              </select>
+            </label>
+
+            <label>
+              认知问题（记忆下降/定向力下降等）
+              <select id="cognition" required>
+                <option value="">请选择</option>
+                <option value="0">无</option>
+                <option value="1">有</option>
+              </select>
+            </label>
+
+            <label>
+              ADL受损情况（穿衣、进食、洗漱等）
+              <select id="adl" required>
+                <option value="">请选择</option>
+                <option value="0">无受损</option>
+                <option value="1">轻度受损</option>
+                <option value="2">中-重度受损</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="submit">生成初筛结果</button>
+            <button type="reset" class="secondary">清空</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card result" id="resultCard" aria-live="polite">
+        <h2>风险分层结果</h2>
+        <p class="placeholder">请先填写患者信息并点击“生成初筛结果”。</p>
+      </section>
+
+      <footer class="footnote">
+        <p>
+          免责声明：本工具仅用于教学演示，不替代标准化量表、专科评估及临床决策。
+        </p>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
