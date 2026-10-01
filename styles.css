@@ -139,3 +139,126 @@ button.secondary {
 .footnote p {
   color: var(--muted);
 }
+
+.actions,
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.helper {
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.disclaimer {
+  padding: 0.9rem;
+  border: 2px solid #a52b24;
+  border-radius: 9px;
+  background: #fff6f5;
+  color: #81221d;
+  line-height: 1.6;
+}
+
+.footnote p {
+  color: inherit;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.95rem;
+}
+
+caption {
+  text-align: left;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #174a9c;
+}
+
+th,
+td {
+  padding: 0.6rem;
+  text-align: left;
+  border: 1px solid var(--border);
+}
+
+thead {
+  background: var(--primary-light);
+}
+
+.print-sheet {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .container { margin-top: 1rem; }
+  .hero, .card { padding: 1rem; }
+  .grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 1.4rem; }
+  th, td { padding: 0.4rem; }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 15mm;
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #111;
+    font-size: 11pt;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .container {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  .hero, .input-card, .result, .footnote { display: none; }
+  .print-sheet {
+    display: block;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+  }
+  .print-sheet h2 {
+    color: #174a9c;
+    border-bottom: 2px solid #174a9c;
+    padding-bottom: 0.5rem;
+  }
+  .badge {
+    display: inline-block;
+    background: #fff !important;
+    color: #111;
+    border: 2px solid #174a9c;
+    padding: 0.3rem 0.6rem;
+    font-weight: 700;
+  }
+  .helper { color: #333; }
+  table { font-size: 10.5pt; }
+  th, td { border-color: #777; padding: 0.45rem; }
+  tr, .disclaimer, li { break-inside: avoid; }
+  h3, caption { break-after: avoid; }
+  thead { display: table-header-group; }
+  .disclaimer {
+    color: #111;
+    background: #fff;
+    border: 3px solid #81221d;
+    font-size: 11pt;
+  }
+  li { line-height: 1.6; }
+}

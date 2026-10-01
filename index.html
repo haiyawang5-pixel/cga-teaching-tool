@@ -15,23 +15,31 @@
         </p>
       </header>
 
-      <section class="card">
+      <section class="card input-card">
+        <h2>示例患者 · 一键填充</h2>
+        <p class="helper">以下均为虚构教学病例。点击后将替换全部输入并自动生成结果，可继续修改练习。</p>
+        <div class="examples" aria-label="虚构教学病例">
+          <button type="button" class="secondary" data-example="low">示例一：68岁 · 功能独立</button>
+          <button type="button" class="secondary" data-example="medium">示例二：78岁 · 跌倒与多重用药</button>
+          <button type="button" class="secondary" data-example="high">示例三：88岁 · 多维功能受损</button>
+        </div>
+        <p id="exampleStatus" class="helper" role="status"></p>
         <h2>患者信息输入</h2>
         <form id="cgaForm" novalidate>
           <div class="grid">
             <label>
               年龄（岁）
-              <input type="number" id="age" min="60" max="120" required />
+              <input type="number" id="age" min="60" max="120" step="1" required />
             </label>
 
             <label>
               共病数量（种）
-              <input type="number" id="comorbidity" min="0" max="20" required />
+              <input type="number" id="comorbidity" min="0" max="20" step="1" required />
             </label>
 
             <label>
               当前长期用药数量（种）
-              <input type="number" id="medication" min="0" max="30" required />
+              <input type="number" id="medication" min="0" max="30" step="1" required />
             </label>
 
             <label>
@@ -75,8 +83,15 @@
           <div class="actions">
             <button type="submit">生成初筛结果</button>
             <button type="reset" class="secondary">清空</button>
+            <button type="button" id="printButton" class="secondary" disabled>打印教学单 / 保存PDF</button>
           </div>
         </form>
+      </section>
+
+      <section class="card print-sheet" id="printSheet" aria-label="CGA打印教学单">
+        <h2>老年综合评估（CGA）初筛教学单</h2>
+        <p>尚无有效结果。请完整填写输入并生成结果后再打印。</p>
+        <p class="disclaimer"><strong>仅用于教学，禁止作为临床诊断或治疗依据。</strong>评分和阈值未经临床验证，不替代标准化量表、完整CGA和医生判断。</p>
       </section>
 
       <section class="card result" id="resultCard" aria-live="polite">
@@ -84,9 +99,9 @@
         <p class="placeholder">请先填写患者信息并点击“生成初筛结果”。</p>
       </section>
 
-      <footer class="footnote">
+      <footer class="footnote disclaimer">
         <p>
-          免责声明：本工具仅用于教学演示，不替代标准化量表、专科评估及临床决策。
+          免责声明：本工具仅用于教学演示；评分及阈值未经临床验证，不作为真实患者诊断或治疗依据，不替代标准化量表、完整CGA及医生判断。
         </p>
       </footer>
     </main>
